@@ -43,11 +43,15 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
     background: var(--bg); color: var(--ink);
     line-height: 1.6;
     font-size: 15px;
   }
+  button, .opt, .chk-opt, .fc, .cloze, .map-node { touch-action: manipulation; }
+  button:active, .opt:active, .chk-opt:active, .map-node:active { transform: scale(0.985); opacity: 0.92; }
 
   /* Sticky Top Header */
   .topbar {
@@ -184,7 +188,8 @@
   /* Quiz */
   .search-box {
     width: 100%; border: 1px solid var(--line); background: var(--card); color: var(--ink);
-    border-radius: 10px; padding: 9px 12px; font-size: 14px; margin-bottom: 10px;
+    border-radius: 10px; padding: 10px 12px; font-size: 16px; margin-bottom: 10px;
+    appearance: none; -webkit-appearance: none;
   }
   .q-stem { font-size: 15.5px; font-weight: 700; margin: 8px 0 12px; }
   .opt-list { display: flex; flex-direction: column; gap: 8px; }
@@ -224,9 +229,9 @@
 
   /* Subjective */
   .ta {
-    width: 100%; min-height: 76px; margin-top: 8px; padding: 10px;
+    width: 100%; min-height: 82px; margin-top: 8px; padding: 10px 12px;
     border: 1px solid var(--line); border-radius: 10px;
-    background: var(--bg); color: var(--ink); font-family: inherit; font-size: 14px;
+    background: var(--bg); color: var(--ink); font-family: inherit; font-size: 16px;
   }
   .ans-box {
     display: none; margin-top: 10px; padding: 11px 13px;
@@ -284,16 +289,14 @@
     margin-bottom: 8px; font-size: 14.5px; line-height: 1.75;
   }
   .cloze {
-    display: inline-block; padding: 0 7px; margin: 0 2px; border-radius: 6px;
-    font-weight: 800; cursor: pointer; transition: 0.15s;
+    display: inline; padding: 1px 6px; margin: 0 2px; border-radius: 6px;
+    font-weight: 800; cursor: pointer; transition: background 0.15s, color 0.15s;
     background: var(--accent-soft); color: var(--accent); border-bottom: 2px dashed var(--accent);
+    box-decoration-break: clone; -webkit-box-decoration-break: clone;
   }
   .cloze.hidden {
-    background: var(--accent); color: transparent; user-select: none; border-bottom-style: solid;
-  }
-  .cloze.hidden::after {
-    content: "点击揭晓"; color: #fff; font-size: 11px; font-weight: 700;
-    margin-left: -100%; display: inline-block; width: 100%; text-align: center;
+    background: var(--accent-soft); color: transparent; user-select: none;
+    border: 1.5px dashed var(--accent);
   }
   .chk-box {
     border: 1px solid var(--line); border-radius: 12px; padding: 11px 12px; margin-bottom: 10px;
@@ -301,8 +304,9 @@
   }
   .chk-q { font-weight: 700; font-size: 14px; margin-bottom: 8px; }
   .chk-opt {
-    padding: 9px 11px; border: 1.5px solid var(--line); border-radius: 10px;
-    background: var(--card); margin-bottom: 6px; cursor: pointer; font-size: 13.5px;
+    padding: 11px 12px; min-height: 44px; border: 1.5px solid var(--line); border-radius: 10px;
+    background: var(--card); margin-bottom: 7px; cursor: pointer; font-size: 14px;
+    display: flex; align-items: center;
   }
   .chk-opt.ok { border-color: var(--green); background: var(--green-soft); color: var(--green); font-weight: 700; }
   .chk-opt.bad { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
@@ -313,6 +317,32 @@
   .pass-banner {
     background: var(--green-soft); border: 1.5px solid var(--green); color: var(--green);
     border-radius: 12px; padding: 12px; font-weight: 700; font-size: 14px; margin-top: 10px;
+  }
+  .swipe-hint {
+    text-align: center; font-size: 11.5px; color: var(--muted); margin-top: 8px;
+  }
+  .btn-stack { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+  .btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn.full { width: 100%; min-height: 46px; font-size: 15px; }
+  .tbl-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+  /* Mobile viewport polish (<= 600px) */
+  @media (max-width: 600px) {
+    .topbar { padding: 8px 10px; }
+    .app-title { font-size: 14px; }
+    .stats-strip { justify-content: space-between; gap: 6px; font-size: 11.5px; }
+    .main { padding: 10px 10px calc(88px + env(safe-area-inset-bottom)); }
+    .card { padding: 12px; border-radius: 12px; }
+    .map-grid { gap: 6px; }
+    .map-node { padding: 9px 9px; }
+    .map-name { font-size: 13px; }
+    .map-q { font-size: 11px; }
+    .fc-grid { grid-template-columns: 1fr; }
+    .q-stem { font-size: 15px; line-height: 1.55; }
+    .opt { padding: 12px 11px; min-height: 48px; font-size: 14.5px; }
+    .btn { min-height: 44px; font-size: 14px; }
+    .bnav-btn { padding: 5px 2px; font-size: 11px; }
+    .bnav-btn .ico { font-size: 19px; }
   }
 </style>
 </head>
@@ -438,6 +468,7 @@
 
     <div class="sub-h"><span>📋 2026-2027 考情与时间切分</span></div>
     <div class="card">
+      <div class="tbl-wrap">
       <table class="mini-tbl">
         <tr><th>题型（官方群通知）</th><th>题量×分值</th><th>小计</th><th>考场建议用时(90分)</th></tr>
         <tr><td>单选题</td><td>10 × 1分</td><td><b>10分</b></td><td>8–10 分钟</td></tr>
@@ -446,6 +477,7 @@
         <tr><td>材料分析题</td><td>2 × 15分</td><td><b>30分</b></td><td>45 分钟</td></tr>
         <tr><td>复查核对</td><td colspan="2">查漏涂、查辨析首句定性与后文一致</td><td>5–10 分钟</td></tr>
       </table>
+      </div>
       <p style="font-size:13px;color:var(--muted);margin:10px 0 0">
         <b>24小时极限救命路线：</b>跳过第14、15章主观题，直接吃透本页「🔥 历年真题32题」+「S级5大重点（16/17/8/2/6章）」+「7大排雷」+「6大材料押题采分点」。<br/>
         <b>2026时政加分点睛词：</b>党建带出「2026.10党的二十届五中全会《持之以恒推进全面从严治党决定》」；经济带出「“十五五”开局、新质生产力、整治“内卷式”竞争、《民营经济促进法》」；生态法治带出「2026.8.15《生态环境法典》正式施行」；外交带出「四大全球倡议（含全球治理倡议）与AI全球治理」。
@@ -619,8 +651,8 @@ function renderGuide() {
 
   const nextLesson = DATA.guideLessons.find(l => l.id === lesson.id + 1);
   const nextBtnHtml = nextLesson
-    ? `<button class="btn primary grow" onclick="goLesson(${nextLesson.id})">进入下一关：第${nextLesson.id}关 ➡</button>`
-    : `<button class="btn primary grow" onclick="switchView('quiz')">🎉 全书12关已学完！去刷历年真题 ➡</button>`;
+    ? `<button class="btn primary full" onclick="goLesson(${nextLesson.id})">进入下一关：第${nextLesson.id}关 ➡</button>`
+    : `<button class="btn primary full" onclick="switchView('quiz')">🎉 全书12关已学完！去刷历年真题 ➡</button>`;
 
   const lessonQCount = DATA.questions.filter(q => q.lessonId === lesson.id).length;
 
@@ -651,10 +683,12 @@ function renderGuide() {
 
       ${isPassed ? `<div class="pass-banner">🎉 恭喜！本关已通关，核心词已钉进脑子！</div>` : ''}
 
-      <div class="btn-row">
-        ${lesson.id > 1 ? `<button class="btn" onclick="goLesson(${lesson.id - 1})">⬅ 上一关</button>` : ''}
-        <button class="btn" onclick="jumpQuizLesson(${lesson.id})">📝 刷本关题库(${lessonQCount}题)</button>
+      <div class="btn-stack">
         ${nextBtnHtml}
+        <div class="${lesson.id > 1 ? 'btn-pair' : ''}">
+          ${lesson.id > 1 ? `<button class="btn full" onclick="goLesson(${lesson.id - 1})">⬅ 上一关</button>` : ''}
+          <button class="btn full" onclick="jumpQuizLesson(${lesson.id})">📝 刷本关题库(${lessonQCount}题)</button>
+        </div>
       </div>
     </div>`;
 }
@@ -901,10 +935,11 @@ function buildQCardHtml(q, idx, total, showNav) {
   }
 
   const navHtml = showNav ? `
-    <div class="btn-row">
-      <button class="btn grow" onclick="stepCard(-1)" ${idx === 0 ? 'disabled' : ''}>⬅ 上一题</button>
-      <button class="btn primary grow" onclick="stepCard(1)" ${idx >= total - 1 ? 'disabled' : ''}>下一题 ➡</button>
-    </div>` : '';
+    <div class="btn-pair" style="margin-top:12px">
+      <button class="btn full" onclick="stepCard(-1)" ${idx === 0 ? 'disabled' : ''}>⬅ 上一题</button>
+      <button class="btn primary full" onclick="stepCard(1)" ${idx >= total - 1 ? 'disabled' : ''}>下一题 ➡</button>
+    </div>
+    <div class="swipe-hint">💡 手机端可直接左滑下一题、右滑上一题</div>` : '';
 
   return `
     <div class="card" id="qc-${q.id}">
@@ -961,10 +996,33 @@ function renderQuiz() {
 }
 
 function stepCard(delta) {
-  cardIdx += delta;
+  const list = getQuizList();
+  const next = cardIdx + delta;
+  if (next < 0 || next >= list.length) return;
+  cardIdx = next;
   renderQuiz();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+
+// Mobile swipe gesture for single-question quiz mode
+(function initQuizSwipe() {
+  let sx = 0, sy = 0;
+  const stage = document.getElementById('quiz-stage');
+  stage.addEventListener('touchstart', e => {
+    if (quizMode !== 'card' || e.touches.length !== 1) return;
+    sx = e.touches[0].clientX;
+    sy = e.touches[0].clientY;
+  }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (quizMode !== 'card' || !sx) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    const dy = e.changedTouches[0].clientY - sy;
+    sx = 0; sy = 0;
+    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      stepCard(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
 
 function onOptClick(qid, key, isMulti) {
   const card = document.getElementById('qc-' + qid);
